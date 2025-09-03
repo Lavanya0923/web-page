@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lav Dress Diaries - Login</title>
+    <style>
+        /* ===== Global Styles ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #fff0f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ===== Header / Navbar ===== */
+        header {
+            background: url('https://images.pexels.com/photos/1488463/pexels-photo-1488463.jpeg') center/cover no-repeat;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        header::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.4);
+        }
+        header h1, header p, nav {
+            position: relative;
+            z-index: 1;
+        }
+        nav {
+            margin-top: 20px;
+        }
+        nav a {
+            margin: 0 15px;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 5px;
+            background-color: rgba(255, 105, 180, 0.7);
+            transition: background-color 0.3s ease;
+        }
+        nav a:hover {
+            background-color: rgba(255, 105, 180, 1);
+        }
+        header h1 {
+            font-size: 3.5rem;
+        }
+        header p {
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        /* ===== Auth Container ===== */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        
+        .auth-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .auth-form h2 {
+            color: #d63384;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ffcfe0;
+            border-radius: 5px;
+            font-size: 1rem;
+            background-color: #ffe6f0;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #d63384;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: #b52d6e;
+        }
+        
+        .auth-switch {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .auth-switch a {
+            color: #d63384;
+            font-weight: 600;
+        }
+        
+        .error-message {
+            color: #ff4d4d;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .success-message {
+            color: #28a745;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            background-color: #d63384;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="home">
+        <h1>Lav Dress Diaries 👚</h1>
+        <p>Where timeless elegance meets modern style</p>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#collections">Collections</a>
+            <a href="index.html#offers">Offers</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    
+
+    <!-- Auth Container -->
+    <div class="auth-container">
+        <div class="auth-form" id="login-form">
+            <h2>Login to Your Account</h2>
+            <div class="form-group">
+                <label for="login-email">Email Address</label>
+                <input type="email" id="login-email" placeholder="Enter your email">
+                <div class="error-message" id="login-email-error">Please enter a valid email address</div>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" placeholder="Enter your password">
+                <div class="error-message" id="login-password-error">Password is required</div>
+            </div>
+            <button class="btn" id="login-btn">Login</button>
+            <div class="error-message" id="login-error">Invalid email or password</div>
+            <div class="success-message" id="login-success">Login successful! Redirecting...</div>
+            <div class="auth-switch">
+                Don't have an account? <a href="#" id="switch-to-signup">Sign up here</a>
+            </div>
+        </div>
+
+        <div class="auth-form" id="signup-form" style="display: none;">
+            <h2>Create an Account</h2>
+            <div class="form-group">
+                <label for="signup-name">Full Name</label>
+                <input type="text" id="signup-name" placeholder="Enter your full name">
+                <div class="error-message" id="signup-name-error">Name is required</div>
+            </div>
+            <div class="form-group">
+                <label for="signup-email">Email Address</label>
+                <input type="email" id="signup-email" placeholder="Enter your email">
+                <div class="error-message" id="signup-email-error">Please enter a valid email address</div>
+            </div>
+            <div class="form-group">
+                <label for="signup-password">Password</label>
+                <input type="password" id="signup-password" placeholder="Create a password">
+                <div class="error-message" id="signup-password-error">Password must be at least 6 characters</div>
+            </div>
+            <div class="form-group">
+                <label for="signup-confirm">Confirm Password</label>
+                <input type="password" id="signup-confirm" placeholder="Confirm your password">
+                <div class="error-message" id="signup-confirm-error">Passwords do not match</div>
+            </div>
+            <button class="btn" id="signup-btn">Sign Up</button>
+            <div class="error-message" id="signup-error">This email is already registered</div>
+            <div class="success-message" id="signup-success">Account created successfully! Redirecting to login...</div>
+            <div class="auth-switch">
+                Already have an account? <a href="#" id="switch-to-login">Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Lav Dress Diaries. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const switchToSignup = document.getElementById('switch-to-signup');
+        const switchToLogin = document.getElementById('switch-to-login');
+        
+        // Switch between login and signup forms
+        switchToSignup.addEventListener('click', function(e) {
+            e.preventDefault();
+            loginForm.style.display = 'none';
+            signupForm.style.display = 'block';
+        });
+        
+        switchToLogin.addEventListener('click', function(e) {
+            e.preventDefault();
+            signupForm.style.display = 'none';
+            loginForm.style.display = 'block';
+        });
+        
+        // Utility functions for validation
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        function showError(elementId) {
+            document.getElementById(elementId).style.display = 'block';
+        }
+        
+        function hideError(elementId) {
+            document.getElementById(elementId).style.display = 'none';
+        }
+        
+        function showSuccess(elementId) {
+            document.getElementById(elementId).style.display = 'block';
+            setTimeout(() => {
+                document.getElementById(elementId).style.display = 'none';
+            }, 3000);
+        }
+        
+        // Signup functionality
+        document.getElementById('signup-btn').addEventListener('click', function() {
+            // Get input values
+            const name = document.getElementById('signup-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value;
+            const confirm = document.getElementById('signup-confirm').value;
+            
+            // Reset error messages
+            hideError('signup-name-error');
+            hideError('signup-email-error');
+            hideError('signup-password-error');
+            hideError('signup-confirm-error');
+            hideError('signup-error');
+            
+            // Validate inputs
+            let isValid = true;
+            
+            if (!name) {
+                showError('signup-name-error');
+                isValid = false;
+            }
+            
+            if (!isValidEmail(email)) {
+                showError('signup-email-error');
+                isValid = false;
+            }
+            
+            if (password.length < 6) {
+                showError('signup-password-error');
+                isValid = false;
+            }
+            
+            if (password !== confirm) {
+                showError('signup-confirm-error');
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            // Check if user already exists
+            const users = JSON.parse(localStorage.getItem('lavDressUsers') || '[]');
+            const userExists = users.some(user => user.email === email);
+            
+            if (userExists) {
+                showError('signup-error');
+                return;
+            }
+            
+            // Save user to localStorage
+            users.push({ name, email, password });
+            localStorage.setItem('lavDressUsers', JSON.stringify(users));
+            
+            // Show success message
+            showSuccess('signup-success');
+            
+            // Clear form
+            document.getElementById('signup-name').value = '';
+            document.getElementById('signup-email').value = '';
+            document.getElementById('signup-password').value = '';
+            document.getElementById('signup-confirm').value = '';
+            
+            // Switch to login form after successful signup
+            setTimeout(() => {
+                signupForm.style.display = 'none';
+                loginForm.style.display = 'block';
+            }, 2000);
+        });
+        
+        // Login functionality
+        document.getElementById('login-btn').addEventListener('click', function() {
+            // Get input values
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            
+            // Reset error messages
+            hideError('login-email-error');
+            hideError('login-password-error');
+            hideError('login-error');
+            
+            // Validate inputs
+            let isValid = true;
+            
+            if (!isValidEmail(email)) {
+                showError('login-email-error');
+                isValid = false;
+            }
+            
+            if (!password) {
+                showError('login-password-error');
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            // Check if user exists and credentials are correct
+            const users = JSON.parse(localStorage.getItem('lavDressUsers') || '[]');
+            const user = users.find(user => user.email === email && user.password === password);
+            
+            if (!user) {
+                showError('login-error');
+                return;
+            }
+            
+            // Save current user to localStorage
+            localStorage.setItem('lavDressCurrentUser', JSON.stringify(user));
+            
+            // Show success message
+            showSuccess('login-success');
+            
+            // Redirect to home page after successful login
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        });
+        
+        // Check if user is already logged in
+        window.addEventListener('DOMContentLoaded', function() {
+            const currentUser = localStorage.getItem('lavDressCurrentUser');
+            if (currentUser) {
+                // User is already logged in, redirect to home page
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>

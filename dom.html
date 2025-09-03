@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!--change tag-->
+    <h1 id="h1">Besant Technologies</h1>
+    <button onclick="change()">Click</button>
+    <script>
+        var h1=document.getElementById("h1")
+        function change()
+        {
+            h1.textContent="FullStack Developer"
+        }
+    </script>
+
+    <!--remove tag-->
+    <h1 onclick="deleteitem(event)">one</h1>
+    <h2 onclick="deleteitem(event)">two</h2>
+    <h3 onclick="deleteitem(event)">three</h3>
+    <script>
+        function deleteitem(event)
+        {
+            event.target.remove()
+        }
+    </script>
+
+    <p class="one">welcome</p>  
+
+
+<script>
+    var pone=document.querySelectorAll(".one")
+    var two = document.getElementById("one")
+    var three= document.getElementsByTagName('P')
+    three.textContent="hello"
+    console.log(three)
+</script>    
+<div class="onec">one</div>
+<div class="onec">two</div>
+<div class="onec">three</div>
+<script>
+    var one = document.getElementById("one")
+    var two = document.querySelectorAll(".onec")
+    var three = document.getElementsByClassName("onec")
+     one.textContent= "hello world"
+     two.textContent="welcome to js"
+     console.log(one)
+     console.log(two)
+     console.log(three)
+     var one = document.getElementById("one")
+    console.log(one.textContent)
+    one.textContent= "hello world"
+
+  console.log(document.getElementByTagnam("one"))
+
+
+
+</script>    
+ 
+ <div id="one">
+    <h1>hello</h1></div>
+    <script>
+        var h1element = document.createElement("h1")
+        h1element.textContent="welcome to js"
+         var divbox = document.getElementById("one")
+         divbox.append(h1element)  
+         divbox.prepend(h1element)
+        h1element.insertAdjacentElement("afterbegin")
+        console.log(h1element);
+    </script>  
+
+
+ <h1 id="h1"> welcome</h1>
+<button onclick="change()"> click</button>
+<script>
+    var h1= document.getElementById("h1")
+    console.log(h1.textContent);
+    function change()
+    {
+        h1.textContent="thankyou to all "
+ 
+    }
+</script> 
+
+ <!--innerhtml-->
+<div id="one">
+    hello
+</div>
+<script>
+    var div=document.getElementById("one")
+    div.innerHTML="bye"
+    console.log(div);
+</script>  
+<!-- //append and prepend -->
+ <h1 id="one" > Lavanya </h1>
+
+<script>
+    var div = document.getElementById("one")
+   div.append("hello")
+    console.log(div)
+//      console.log(div.textContent)
+//    div.prepend("thanku")
+</script> 
+ <input id="input">
+<button onclick="add()">Add</button>
+<ul id="listcon">
+</ul>
+<script>
+    var ul=document.getElementById("listcon")
+    var input = document.getElementById("input")
+    function add()
+    {
+      var listitem = document.createElement("li")
+      listitem.innerHTML=input.value + 
+      
+      "<button onclick='del(event)'>delete </button>"
+      ul.appendChild(listitem)
+    }
+    function del()
+    {
+        event.target.parentElement.remove()
+    }
+</script>    
